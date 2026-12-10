@@ -1,17 +1,18 @@
 public class RemoveDuplicates {
 
     public static String removeDuplicates(String str) {
-        String result = "";
+        StringBuilder result = new StringBuilder();
 
         for (int i = 0; i < str.length(); i++) {
             char ch = str.charAt(i);
 
-            if (result.indexOf(ch) == -1) {
-                result += ch;
+            // indexOf scans the characters we have kept so far
+            if (result.indexOf(String.valueOf(ch)) == -1) {
+                result.append(ch);
             }
         }
 
-        return result;
+        return result.toString();
     }
 
     public static void main(String[] args) {

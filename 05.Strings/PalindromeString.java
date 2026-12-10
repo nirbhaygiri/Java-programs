@@ -2,14 +2,17 @@ import java.util.Scanner;
 
 public class PalindromeString {
 
+    // Keeps only letters and digits, and converts to lower case,
+    // so phrases like "nurses run" or "Madam, I'm Adam" work correctly.
     public static boolean isPalindrome(String str) {
-        String rev = "";
+        String cleaned = str.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
 
-        for (int i = str.length() - 1; i >= 0; i--) {
-            rev += str.charAt(i);
+        StringBuilder rev = new StringBuilder();
+        for (int i = cleaned.length() - 1; i >= 0; i--) {
+            rev.append(cleaned.charAt(i));
         }
 
-        return str.equalsIgnoreCase(rev);
+        return cleaned.contentEquals(rev);
     }
 
     public static void main(String[] args) {
@@ -24,5 +27,4 @@ public class PalindromeString {
             System.out.println("Not Palindrome");
         sc.close();
     }
-
 }

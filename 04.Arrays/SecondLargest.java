@@ -1,28 +1,40 @@
-import java.util.Scanner;
-
 public class SecondLargest {
 
     public static int findSecondLargest(int[] arr) {
-        int largest = Integer.MIN_VALUE;
-        int second = Integer.MIN_VALUE;
+        if (arr.length < 2) {
+            throw new IllegalArgumentException("Array must contain at least 2 elements");
+        }
 
-        for (int num : arr) {
+        int largest = arr[0];
+        int second = Integer.MIN_VALUE;
+        boolean hasSecond = false;
+
+        for (int i = 1; i < arr.length; i++) {
+            int num = arr[i];
+
             if (num > largest) {
                 second = largest;
                 largest = num;
-            } else if (num > second && num != largest) {
+                hasSecond = true;
+            } else if (num != largest && (!hasSecond || num > second)) {
                 second = num;
+                hasSecond = true;
             }
+        }
+
+        if (!hasSecond) {
+            throw new IllegalStateException("No second largest element (all elements are equal)");
         }
         return second;
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
         int[] arr = {10, 20, 45, 30, 45};
 
-        System.out.println("Second Largest: " + findSecondLargest(arr));
-        sc.close();
+        try {
+            System.out.println("Second Largest: " + findSecondLargest(arr));
+        } catch (RuntimeException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }

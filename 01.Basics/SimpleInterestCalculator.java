@@ -5,17 +5,17 @@ public class SimpleInterestCalculator {
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Enter Principal: ");
-        float p = sc.nextFloat();
+        double p = sc.nextDouble();
 
         System.out.print("Enter Rate: ");
-        float r = sc.nextFloat();
+        double r = sc.nextDouble();
 
         System.out.print("Enter Time: ");
-        float t = sc.nextFloat();
+        double t = sc.nextDouble();
 
-        float si = (p * r * t) / 100;
+        double si = (p * r * t) / 100;
 
-        System.out.println("Simple Interest = " + si);
+        System.out.printf("Simple Interest = %.2f%n", si);
         sc.close();
     }
 }

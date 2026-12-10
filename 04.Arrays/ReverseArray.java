@@ -19,6 +19,7 @@ public class ReverseArray {
         for (int num : arr) {
             System.out.print(num + " ");
         }
+        System.out.println();
     }
 
     public static void main(String[] args) {
@@ -26,6 +27,13 @@ public class ReverseArray {
 
         System.out.print("Enter size: ");
         int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Size must be a positive number.");
+            sc.close();
+            return;
+        }
+
         int[] arr = new int[n];
 
         System.out.println("Enter elements:");
