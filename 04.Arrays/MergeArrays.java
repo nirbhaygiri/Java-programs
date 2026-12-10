@@ -18,6 +18,7 @@ public class MergeArrays {
         for (int num : arr) {
             System.out.print(num + " ");
         }
+        System.out.println();
     }
 
     public static void main(String[] args) {
@@ -26,6 +27,7 @@ public class MergeArrays {
 
         int[] merged = merge(arr1, arr2);
 
+        System.out.print("Merged Array: ");
         display(merged);
     }
 }

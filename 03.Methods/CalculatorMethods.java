@@ -16,8 +16,9 @@ public class CalculatorMethods {
 
     public static double divide(int a, int b) {
         if (b == 0) {
-            System.out.println("Cannot divide by zero");
-            return 0;
+            // Throwing an exception is better than returning a fake value (0),
+            // because the caller can then handle the error properly.
+            throw new IllegalArgumentException("Cannot divide by zero");
         }
         return (double) a / b;
     }
@@ -32,7 +33,12 @@ public class CalculatorMethods {
         System.out.println("Addition: " + add(a, b));
         System.out.println("Subtraction: " + subtract(a, b));
         System.out.println("Multiplication: " + multiply(a, b));
-        System.out.println("Division: " + divide(a, b));
+
+        try {
+            System.out.println("Division: " + divide(a, b));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Division skipped: " + e.getMessage());
+        }
         sc.close();
     }
 }
