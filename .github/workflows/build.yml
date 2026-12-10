@@ -19,36 +19,71 @@ jobs:
 
       - name: Compile every folder
         run: |
-          mkdir -p out
+          status=0
           for dir in */; do
             dir="${dir%/}"
             echo "::group::Compiling $dir"
-            javac -d "out/$dir" "$dir"/*.java
+            mkdir -p "out/$dir"
+            if ! output=$(javac -d "out/$dir" "$dir"/*.java 2>&1); then
+              echo "$output"
+              first=$(printf '%s\n' "$output" | sed -n '1p')
+              if [ -z "$first" ]; then first="javac failed with no output"; fi
+              echo "::error title=Compile error in $dir::$first"
+              {
+                echo "### javac output: \`$dir\`"
+                echo '```'
+                echo "$output"
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+              status=1
+            fi
             echo "::endgroup::"
           done
+          exit $status
 
       - name: Run smoke tests
         run: |
-          java -cp out/01.Basics EvenOddCheck <<< "7"
-          java -cp out/01.Basics Factorial <<< "5"
-          java -cp out/01.Basics Switch <<< "3"
-          java -cp out/02.Loops Factorial <<< "6"
-          java -cp out/02.Loops Fibonacci <<< "8"
-          java -cp out/03.Methods CalculatorMethods <<< "10 4"
-          java -cp out/04.Arrays LinearSearch
-          java -cp out/04.Arrays SelectionSort
-          java -cp out/04.Arrays InsertionSort
-          java -cp out/04.Arrays BinarySearch
-          java -cp out/05.Strings RemoveDuplicates
-          java -cp out/05.Strings WordCount
-          java -cp out/06.OOP ConstructorDemo
-          java -cp out/06.OOP PolymorphismDemo
-          java -cp out/06.OOP InterfaceDemo
-          java -cp out/07.Exceptions MultipleCatchDemo
-          java -cp out/07.Exceptions CustomExceptionDemo
-          java -cp out/08.Collections HashMapDemo
-          java -cp out/09.Recursion TowerOfHanoi
-          java -cp out/10.Patterns StarPatterns
-          java -cp out/12.LambdaStreams StreamDemo
-          java -cp out/13.Generics GenericsDemo
-          java -cp out/14.Threading ThreadDemo
+          status=0
+          check() {
+            local folder=$1 cls=$2 input=$3
+            if ! out=$(printf '%s\n' "$input" | java -cp "out/$folder" "$cls" 2>&1); then
+              echo "FAILED: $folder/$cls"
+              echo "$out"
+              echo "::error title=Smoke test failed::$folder/$cls exited with an error"
+              {
+                echo "### Smoke test failed: \`$folder/$cls\`"
+                echo '```'
+                echo "$out"
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+              status=1
+            fi
+          }
+
+          check 01.Basics EvenOddCheck "7"
+          check 01.Basics Factorial "5"
+          check 01.Basics Switch "3"
+          check 01.Basics Sum "3 4"
+          check 02.Loops Factorial "6"
+          check 02.Loops Fibonacci "8"
+          check 03.Methods CalculatorMethods "10 4"
+          check 04.Arrays LinearSearch ""
+          check 04.Arrays SelectionSort ""
+          check 04.Arrays InsertionSort ""
+          check 04.Arrays BinarySearch ""
+          check 04.Arrays SecondLargest ""
+          check 05.Strings RemoveDuplicates ""
+          check 05.Strings WordCount ""
+          check 06.OOP ConstructorDemo ""
+          check 06.OOP PolymorphismDemo ""
+          check 06.OOP InterfaceDemo ""
+          check 07.Exceptions MultipleCatchDemo ""
+          check 07.Exceptions CustomExceptionDemo ""
+          check 08.Collections HashMapDemo ""
+          check 09.Recursion TowerOfHanoi ""
+          check 10.Patterns StarPatterns ""
+          check 12.LambdaStreams StreamDemo ""
+          check 13.Generics GenericsDemo ""
+          check 14.Threading ThreadDemo ""
+
+          exit $status
